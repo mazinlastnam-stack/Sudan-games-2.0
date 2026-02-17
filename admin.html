@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | SUDAN GAMES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #0f172a; color: white; }
+        .order-card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; }
+        .order-card:hover { border-color: #3b82f6; }
+        .status-pending { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+        .status-done { color: #34d399; background: rgba(52, 211, 153, 0.1); }
+    </style>
+</head>
+<body class="p-4 pb-10">
+
+    <header class="max-w-4xl mx-auto mb-8 flex justify-between items-center bg-slate-900 p-4 rounded-2xl border-b border-blue-500">
+        <div>
+            <h1 class="text-xl font-bold">لوحة تحكم الإدارة 🔐</h1>
+            <p class="text-xs text-slate-400">إدارة طلبات شحن الألعاب</p>
+        </div>
+        <a href="/" class="text-xs bg-slate-800 px-3 py-2 rounded-lg">معاينة المتجر</a>
+        
+        <div class="flex gap-2">
+    <a href="/" class="text-xs bg-slate-800 px-3 py-2 rounded-lg">المتجر</a>
+    <a href="/logout" class="text-xs bg-red-600/20 text-red-400 px-3 py-2 rounded-lg border border-red-600/20">خروج</a>
+</div>
+
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-4">
+        
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="glass p-4 rounded-xl text-center border border-slate-800">
+                <p class="text-xs text-slate-400">إجمالي الطلبات</p>
+                <p class="text-2xl font-bold text-blue-500">{{ orders|length }}</p>
+            </div>
+            <div class="glass p-4 rounded-xl text-center border border-slate-800">
+                <p class="text-xs text-slate-400">حالة السيرفر</p>
+                <p class="text-xs font-bold text-green-500">متصل الآن</p>
+            </div>
+        </div>
+
+        <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <i class="fas fa-list-ul text-blue-500"></i> قائمة الطلبات الواردة
+        </h2>
+
+        <div class="space-y-3">
+            {% for order in orders %}
+            <div class="order-card p-4 rounded-2xl">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-[10px] bg-blue-600/20 text-blue-400 px-2 py-1 rounded">#{{ order.id }}</span>
+                    <span class="text-[10px] opacity-50">{{ order.date_created.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-y-2 text-sm">
+                    <div><span class="opacity-50 text-xs">اللعبة:</span> <br><b>{{ order.game }}</b></div>
+                    <div><span class="opacity-50 text-xs">الباقة:</span> <br><b class="text-blue-400">{{ order.pack }}</b></div>
+                    <div><span class="opacity-50 text-xs">ID اللاعب:</span> <br><code class="bg-slate-800 px-1 rounded text-yellow-500">{{ order.player_id }}</code></div>
+                    <div><span class="opacity-50 text-xs">واتساب:</span> <br><b>{{ order.phone }}</b></div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-700 flex justify-between items-center">
+                    <span class="px-3 py-1 rounded-full text-[10px] font-bold status-pending">
+                        {{ order.status }}
+                    </span>
+                    <div class="flex gap-2">
+                        <a href="https://wa.me/{{ order.phone }}" class="w-8 h-8 flex items-center justify-center bg-green-600 rounded-full text-xs">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <button class="text-xs bg-slate-800 px-3 py-1 rounded-lg border border-slate-700">تعديل</button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-20 opacity-30">
+                <i class="fas fa-inbox text-5xl mb-4"></i>
+                <p>لا توجد طلبات بعد</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>
